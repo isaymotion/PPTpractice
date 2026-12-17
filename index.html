@@ -379,7 +379,7 @@ $('#pjr').onclick=()=>{pw=window.open(location.href.split('#')[0]+'#screen','pp-
 if(location.hash=='#screen')wake(true);
 /* Offline use: a service worker (sw.js) keeps the app and its libraries on this device. */
 const LIBS=['https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'];
-async function offStatus(){const o=$('#off');try{const c=await caches.open('pp-v1'),ok=(await Promise.all(LIBS.map(u=>c.match(u)))).every(Boolean)&&!!(await c.match('index.html'));
+async function offStatus(){const o=$('#off');try{const c=await caches.open('pp-v2'),ok=(await Promise.all(LIBS.map(u=>c.match(u)))).every(Boolean)&&!!(await c.match('index.html'));
  o.textContent=ok?'Offline ready: this app will open without internet on this device.':'Not ready for offline use yet. Reload this page once while online.'}catch(e){}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>setTimeout(offStatus,2500)).catch(()=>{$('#off').textContent='Offline mode works in the GitHub-hosted version.'});
 </script>
